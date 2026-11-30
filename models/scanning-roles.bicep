@@ -73,7 +73,7 @@ var accessRolePermissions = {
   ]
   dspmPostgreSQLFlexibleActions: [
     // ============ PostgreSQL flexible server ============
-    'Microsoft.DBforPostgreSQL/flexibleServers/write' // Restore a source server into the host scanning resource group
+    'Microsoft.DBforPostgreSQL/flexibleServers/write' // Authorizes the source server for a point-in-time restore and creates the restored server in the host scanning resource group
   ]
   virtualMachinesScanningActions: [
     // ============ Virtual Machines ============

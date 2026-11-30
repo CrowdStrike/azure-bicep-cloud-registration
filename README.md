@@ -156,6 +156,8 @@ Set a `dspmAccessScopes` property to `false` to leave that resource type's permi
 | `azureSql`       | `Microsoft.Sql/servers/databases/write`                                                                                                | —                                                                 | `Microsoft.Sql/servers/write`, `Microsoft.Sql/servers/privateEndpointConnectionsApproval/action`, `Microsoft.Sql/servers/delete`, `Microsoft.Sql/servers/databases/delete` |
 | `postgresqlFlexible` | `Microsoft.DBforPostgreSQL/flexibleServers/write` | — | `Microsoft.DBforPostgreSQL/flexibleServers/delete`, `Microsoft.DBforPostgreSQL/flexibleServers/administrators/write`, `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnectionsApproval/action` |
 
+`postgresqlFlexible` grants `Microsoft.DBforPostgreSQL/flexibleServers/write` on every flexible server in the registered subscriptions. Azure checks it on the source server of a point-in-time restore, and it also allows changing a server's settings. Set `postgresqlFlexible` to `false` to withhold it.
+
 `enableVulnerabilityScanning` grants the `virtualMachines` permissions on its own. Changing a property updates the role definitions in place; no role definition or assignment is created or deleted. With `blobStorage`, `tableStorage` and `azureFiles` all `false`, the Scanner role has no actions. With `enableDspm = true`, at least one property must be `true`; the deployment fails otherwise.
 
 Example that skips Azure SQL and Azure Files:

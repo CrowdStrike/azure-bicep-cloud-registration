@@ -23,6 +23,9 @@ type DspmAccessScopesInput = {
 
   @description('Apply permissions for DSPM Azure SQL Database scanning.')
   azureSql: bool?
+
+  @description('Apply permissions for DSPM Azure Database for PostgreSQL flexible server scanning.')
+  postgresqlFlexible: bool?
 }
 
 @export()
@@ -33,12 +36,13 @@ type DspmAccessScopes = {
   azureFiles: bool
   virtualMachines: bool
   azureSql: bool
+  postgresqlFlexible: bool
 }
 
 @export()
 @description('Resolves which DSPM resource types get permissions: those not set to false, and none when DSPM is disabled. Fails when DSPM is enabled and every resource type is set to false.')
 func resolveDspmAccessScopes(enableDspm bool, scopes DspmAccessScopesInput) DspmAccessScopes =>
-  enableDspm && !((scopes.?blobStorage ?? true) || (scopes.?tableStorage ?? true) || (scopes.?azureFiles ?? true) || (scopes.?virtualMachines ?? true) || (scopes.?azureSql ?? true))
+  enableDspm && !((scopes.?blobStorage ?? true) || (scopes.?tableStorage ?? true) || (scopes.?azureFiles ?? true) || (scopes.?virtualMachines ?? true) || (scopes.?azureSql ?? true) || (scopes.?postgresqlFlexible ?? true))
     ? fail('DSPM is enabled but every "dspmAccessScopes" resource type is false. Set at least one resource type to true, or set "enableDspm" to false')
     : {
         blobStorage: enableDspm && (scopes.?blobStorage ?? true)
@@ -46,6 +50,7 @@ func resolveDspmAccessScopes(enableDspm bool, scopes DspmAccessScopesInput) Dspm
         azureFiles: enableDspm && (scopes.?azureFiles ?? true)
         virtualMachines: enableDspm && (scopes.?virtualMachines ?? true)
         azureSql: enableDspm && (scopes.?azureSql ?? true)
+        postgresqlFlexible: enableDspm && (scopes.?postgresqlFlexible ?? true)
       }
 
 @export()
@@ -65,6 +70,10 @@ var accessRolePermissions = {
   dspmAzureSqlActions: [
     // ============ Azure SQL ============
     'Microsoft.Sql/servers/databases/write' // Copy a source database into the host scanning resource group
+  ]
+  dspmPostgreSQLFlexibleActions: [
+    // ============ PostgreSQL flexible server ============
+    'Microsoft.DBforPostgreSQL/flexibleServers/write' // Restore a source server into the host scanning resource group
   ]
   virtualMachinesScanningActions: [
     // ============ Virtual Machines ============
@@ -162,6 +171,12 @@ var resourceGroupAccessRolePermissions = {
     'Microsoft.Sql/servers/privateEndpointConnectionsApproval/action'
     'Microsoft.Sql/servers/delete'
     'Microsoft.Sql/servers/databases/delete'
+  ]
+  dspmPostgreSQLFlexibleActions: [
+    // ============ PostgreSQL flexible server ============
+    'Microsoft.DBforPostgreSQL/flexibleServers/delete'
+    'Microsoft.DBforPostgreSQL/flexibleServers/administrators/write'
+    'Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnectionsApproval/action'
   ]
 }
 

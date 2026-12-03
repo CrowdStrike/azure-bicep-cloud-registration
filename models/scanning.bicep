@@ -8,8 +8,5 @@
 func filterLocationsPerSubscription(locationsPerSubscription object, subscriptionEntries array) object =>
   empty(locationsPerSubscription)
     ? {}
-    : toObject(
-        subscriptionEntries,
-        entry => entry.subscriptionId,
-        entry => locationsPerSubscription[entry.subscriptionId]
-      )
+    // union drops the duplicate entries of a subscription that is under two registered management groups
+    : toObject(union(subscriptionEntries, []), entry => entry.subscriptionId, entry => locationsPerSubscription[entry.subscriptionId])

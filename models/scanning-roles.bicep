@@ -182,5 +182,6 @@ var resourceGroupScannerRolePermissions = {
   description: 'CrowdStrike Agentless Scanning Scanner Resource Group Role'
   actions: [
     'Microsoft.Compute/virtualMachines/attachDetachDataDisks/action'
+    'Microsoft.Compute/disks/write'
   ]
 }

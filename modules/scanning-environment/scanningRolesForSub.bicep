@@ -64,6 +64,7 @@ resource accessRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
             ? accessRolePermissions.dspmStorageAccountActions
             : [],
           resolvedDspmAccessScopes.azureSql ? accessRolePermissions.dspmAzureSqlActions : [],
+          resolvedDspmAccessScopes.postgresqlFlexible ? accessRolePermissions.dspmPostgreSQLFlexibleActions : [],
           (resolvedDspmAccessScopes.virtualMachines || inputEnableVulnerabilityScanning)
             ? accessRolePermissions.virtualMachinesScanningActions
             : []
@@ -121,7 +122,10 @@ resource resourceGroupAccessRole 'Microsoft.Authorization/roleDefinitions@2022-0
           (resolvedDspmAccessScopes.virtualMachines || inputEnableVulnerabilityScanning)
             ? resourceGroupAccessRolePermissions.virtualMachinesScanningActions
             : [],
-          resolvedDspmAccessScopes.azureSql ? resourceGroupAccessRolePermissions.dspmAzureSqlActions : []
+          resolvedDspmAccessScopes.azureSql ? resourceGroupAccessRolePermissions.dspmAzureSqlActions : [],
+          resolvedDspmAccessScopes.postgresqlFlexible
+            ? resourceGroupAccessRolePermissions.dspmPostgreSQLFlexibleActions
+            : []
         )
         notActions: []
         dataActions: []

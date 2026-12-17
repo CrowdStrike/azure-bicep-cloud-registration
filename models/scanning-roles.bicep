@@ -61,6 +61,9 @@ var accessRolePermissions = {
     // ============ Validation ============
     'Microsoft.Authorization/roleAssignments/read'
     'Microsoft.Authorization/policyDefinitions/read'
+    // ============ Resource providers ============
+    'Microsoft.Compute/register/action' // Lets Azure register the resource provider when the first scanner VM, disk or snapshot is created
+    'Microsoft.Network/register/action' // Lets Azure register the resource provider when the first scanner network interface or private endpoint is created
   ]
   dspmStorageAccountActions: [
     // ============ Storage Accounts ============

@@ -180,28 +180,30 @@ module eventHubRoleAssignment 'eventHubRoleAssignment.bicep' = if (shouldDeployE
   }
 }
 
-module existingActivityLogEventHubRoleAssignment 'eventHubRoleAssignment.bicep' = if (shouldUseExistingEventHubForActivityLog) {
-  name: guid(azurePrincipalId, eventHubsDataReceiverRole, existingActivityLogEventHub.id)
+// Existing Event Hubs may be outside the registration scope, so grant Reader (for health checks) and
+// Data Receiver on each Event Hub itself rather than on its resource group.
+module existingActivityLogEventHubRoleAssignment 'existingEventHubRoleAssignment.bicep' = if (shouldUseExistingEventHubForActivityLog) {
+  name: guid(azurePrincipalId, 'existing-eventhub-access', existingActivityLogEventHub.id)
   scope: az.resourceGroup(
     existingActivityLogEventHubSettings.subscriptionId,
     existingActivityLogEventHubSettings.resourceGroup
   )
   params: {
-    eventHubId: existingActivityLogEventHub.id
-    roleDefinitionId: eventHubsDataReceiverRole
+    eventHubNamespaceName: existingActivityLogEventHubSettings.namespace
+    eventHubName: existingActivityLogEventHubSettings.name
     azurePrincipalId: azurePrincipalId
   }
 }
 
-module existingEntraLogEventHubRoleAssignment 'eventHubRoleAssignment.bicep' = if (shouldUseExistingEventHubForEntraLog && (existingEntraLogEventHubSettings.subscriptionId != existingActivityLogEventHubSettings.subscriptionId || existingEntraLogEventHubSettings.resourceGroup != existingActivityLogEventHubSettings.resourceGroup)) {
-  name: guid(azurePrincipalId, eventHubsDataReceiverRole, existingEntraLogEventHub.id)
+module existingEntraLogEventHubRoleAssignment 'existingEventHubRoleAssignment.bicep' = if (shouldUseExistingEventHubForEntraLog && !isSameExistingEventHub) {
+  name: guid(azurePrincipalId, 'existing-eventhub-access', existingEntraLogEventHub.id)
   scope: az.resourceGroup(
     existingEntraLogEventHubSettings.subscriptionId,
     existingEntraLogEventHubSettings.resourceGroup
   )
   params: {
-    eventHubId: existingEntraLogEventHub.id
-    roleDefinitionId: eventHubsDataReceiverRole
+    eventHubNamespaceName: existingEntraLogEventHubSettings.namespace
+    eventHubName: existingEntraLogEventHubSettings.name
     azurePrincipalId: azurePrincipalId
   }
 }

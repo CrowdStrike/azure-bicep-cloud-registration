@@ -1,6 +1,0 @@
-{
-  "extends": "../../bicepconfig.json",
-  "experimentalFeaturesEnabled": {
-      "azExtensionConfig": true
-  }
-}

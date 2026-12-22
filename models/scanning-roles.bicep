@@ -61,6 +61,11 @@ var accessRolePermissions = {
     // ============ Validation ============
     'Microsoft.Authorization/roleAssignments/read'
     'Microsoft.Authorization/policyDefinitions/read'
+
+    // ============ Resource Provider Registration ============
+    // TODO: register these at deployment time once azExtensionConfig is stable: https://github.com/Azure/bicep/blob/main/docs/experimental-features.md#azextensionconfig
+    'Microsoft.Compute/register/action' // Register Microsoft.Compute in the scanning subscription, where the scanner creates its VMs, disks and snapshots
+    'Microsoft.Network/register/action' // Register Microsoft.Network, needed for the scanner's private endpoints to resources in the scanned subscription
   ]
   dspmStorageAccountActions: [
     // ============ Storage Accounts ============

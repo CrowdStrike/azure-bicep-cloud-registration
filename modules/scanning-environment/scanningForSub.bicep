@@ -87,6 +87,23 @@ param resourceGroupScannerRoleId string = ''
 var environment = length(env) > 0 ? '-${env}' : env
 var shouldDeployResources = empty(agentlessScanningHostSubscriptionId) || subscription().subscriptionId == agentlessScanningHostSubscriptionId
 
+/* Resource Provider Registration */
+// ARM registers these namespaces in this subscription at the start of the deployment, as the deploying principal.
+// Compute, Sql and DBForPostgreSql: only the subscription of the scanning resource group, where the scanner creates its VMs, snapshots and database copies.
+// Network: every subscription when DSPM is on, since the scanner's private endpoints connect to resources in the scanned subscription.
+// In the scanning subscription the template's own network resources (the Key Vault private endpoint) register it anyway.
+var resourceProviderNamespaces = union(
+  shouldDeployResources ? ['Microsoft.Compute'] : [],
+  shouldDeployResources && inputEnableDspm && (inputDspmAccessScopes.?azureSql ?? true) ? ['Microsoft.Sql'] : [],
+  // Bicep's namespace list spells it Microsoft.DBForPostgreSql; ARM matches namespaces case-insensitively
+  shouldDeployResources && inputEnableDspm && (inputDspmAccessScopes.?postgresqlFlexible ?? true) ? ['Microsoft.DBForPostgreSql'] : [],
+  inputEnableDspm ? ['Microsoft.Network'] : []
+)
+
+extension az with {
+  providers: resourceProviderNamespaces
+}
+
 /* Role Assignments */
 resource accessRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(subscription().id, scanningPrincipalId, accessRoleId)

@@ -10,8 +10,8 @@ targetScope = 'subscription'
 
 /* Parameters */
 // Same limit as maxScanningBatchSize in scanningSubBatch.bicep, which passes its own entries here
-@maxLength(75)
-@description('Batched list of subscription entries. Each entry contains subscriptionId and locations array. (max: 75)')
+@maxLength(70)
+@description('Batched list of subscription entries. Each entry contains subscriptionId and locations array. (max: 70)')
 param subscriptionEntries array
 
 @maxLength(10)

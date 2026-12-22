@@ -68,6 +68,15 @@ The Bicep templates perform the following actions:
    - [EU-1](https://falcon.eu-1.crowdstrike.com/api-clients-and-keys/clients)
 
 3. Install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/) on your local computer or use `Azure Cloud Shell` in the Azure portal.
+   The templates need the minimum Bicep CLI version set by `bicep.version` in [`bicepconfig.json`](bicepconfig.json). Before deploying, update the Azure CLI and its Bicep CLI:
+
+   ```sh
+   az upgrade
+   az bicep upgrade
+   az bicep version
+   ```
+
+   With an older Bicep CLI the deployment command fails with `BCP456: The installed Bicep CLI version "…" does not satisfy the version constraint "…"`, or, on a Bicep CLI that predates version constraints, with `BCP205: Extension "az" does not support configuration`.
 
 4. If you're registering a management group and `enableRealTimeVisibility` is set to `true`, ensure the `Microsoft.Management` resource provider is registered in the `csInfraSubscriptionId` subscription. This allows the template to discover active subscriptions under the specified management groups. You can register it using either of these methods:
 

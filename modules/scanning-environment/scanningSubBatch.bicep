@@ -11,11 +11,11 @@ targetScope = 'subscription'
 
 @export()
 @description('Maximum number of subscriptions per scanning batch, sized to stay within Azure Resource Manager deployment limits. Keep the @maxLength of subscriptionEntries here and in scanningRolesSubBatch.bicep equal to it.')
-var maxScanningBatchSize = 75
+var maxScanningBatchSize = 70
 
 /* Parameters */
-@maxLength(75)
-@description('Batched list of subscription entries with their scanning locations. Each entry contains subscriptionId and locations array. (max: 75)')
+@maxLength(70)
+@description('Batched list of subscription entries with their scanning locations. Each entry contains subscriptionId and locations array. (max: 70)')
 param subscriptionEntries array
 
 @description('Client ID for the Falcon API.')

@@ -17,8 +17,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
 
-      - name: Install Azure CLI
-        run: curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+      # The runner image's bicep in PATH can be older than bicep.version in bicepconfig.json, and
+      # az bicep install keeps it in CI; az bicep upgrade installs the latest release in ~/.azure/bin.
+      - name: Install Azure CLI and Bicep CLI
+        run: |
+          curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+          az bicep upgrade
+          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Build (Validation)
         run: |
@@ -43,8 +48,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
 
-      - name: Install Azure CLI
-        run: curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+      - name: Install Azure CLI and Bicep CLI
+        run: |
+          curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+          az bicep upgrade
+          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Lint
         run: |
@@ -68,8 +76,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
 
-      - name: Install Azure CLI
-        run: curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+      - name: Install Azure CLI and Bicep CLI
+        run: |
+          curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+          az bicep upgrade
+          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Format Check
         run: |
@@ -105,17 +116,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
 
-      - name: Install Azure CLI
-        run: curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-
-      # The runner image's bicep in PATH can be older than bicep.version in bicepconfig.json, and
-      # az bicep install keeps it in CI; az bicep upgrade installs the latest release in ~/.azure/bin.
-      - name: Install Bicep CLI
+      - name: Install Azure CLI and Bicep CLI
         run: |
+          curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
           az bicep upgrade
           echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Check ARM template limits (4 MB deployment size, 800 resources)
         run: |
-          bicep --version
+          az bicep version
           python3 -m unittest discover -s tools -v

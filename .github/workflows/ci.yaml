@@ -108,12 +108,14 @@ jobs:
       - name: Install Azure CLI
         run: curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
-      # The runner image's bicep in PATH can be older than bicep.version in bicepconfig.json;
-      # put the Azure CLI's latest Bicep CLI first so check_template_limits.py compiles with it.
+      # The runner image's bicep in PATH can be older than bicep.version in bicepconfig.json, and
+      # az bicep install keeps it in CI; az bicep upgrade installs the latest release in ~/.azure/bin.
       - name: Install Bicep CLI
         run: |
-          az bicep install
+          az bicep upgrade
           echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Check ARM template limits (4 MB deployment size, 800 resources)
-        run: python3 -m unittest discover -s tools -v
+        run: |
+          bicep --version
+          python3 -m unittest discover -s tools -v

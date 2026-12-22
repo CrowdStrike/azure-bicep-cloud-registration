@@ -123,6 +123,4 @@ jobs:
           echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Check ARM template limits (4 MB deployment size, 800 resources)
-        run: |
-          az bicep version
-          python3 -m unittest discover -s tools -v
+        run: python3 -m unittest discover -s tools -v

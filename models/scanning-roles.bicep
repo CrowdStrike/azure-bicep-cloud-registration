@@ -61,6 +61,10 @@ var accessRolePermissions = {
     // ============ Validation ============
     'Microsoft.Authorization/roleAssignments/read'
     'Microsoft.Authorization/policyDefinitions/read'
+    // ============ Resource provider registration ============
+    // Azure registers a resource provider in the subscription a deployment stack targets when the stack creates a resource of that namespace and the caller has its register/action. Applies to every register/action in this role.
+    'Microsoft.Compute/register/action'
+    'Microsoft.Network/register/action'
   ]
   dspmStorageAccountActions: [
     // ============ Storage Accounts ============
@@ -70,10 +74,12 @@ var accessRolePermissions = {
   dspmAzureSqlActions: [
     // ============ Azure SQL ============
     'Microsoft.Sql/servers/databases/write' // Copy a source database into the host scanning resource group
+    'Microsoft.Sql/register/action'
   ]
   dspmPostgreSQLFlexibleActions: [
     // ============ PostgreSQL flexible server ============
     'Microsoft.DBforPostgreSQL/flexibleServers/write' // Authorizes the source server for a point-in-time restore and creates the restored server in the host scanning resource group
+    'Microsoft.DBforPostgreSQL/register/action'
   ]
   virtualMachinesScanningActions: [
     // ============ Virtual Machines ============

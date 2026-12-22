@@ -30,7 +30,6 @@ Usage:
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -60,7 +59,7 @@ STRING_ARG = re.compile(r"^'(\w+)'$")
 def compile_template(path: Path) -> dict:
     if path.suffix == ".json":
         return json.loads(path.read_text())
-    cmd = ["bicep", "build", str(path), "--stdout"] if shutil.which("bicep") else ["az", "bicep", "build", "--file", str(path), "--stdout"]
+    cmd = ["az", "bicep", "build", "--file", str(path), "--stdout"]
     try:
         out = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
     except subprocess.CalledProcessError as e:

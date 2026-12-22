@@ -61,6 +61,11 @@ var accessRolePermissions = {
     // ============ Validation ============
     'Microsoft.Authorization/roleAssignments/read'
     'Microsoft.Authorization/policyDefinitions/read'
+
+    // ============ Resource Provider Registration ============
+    // TODO: register these at deployment time once azExtensionConfig is stable: https://github.com/Azure/bicep/blob/main/docs/experimental-features.md#azextensionconfig
+    'Microsoft.Compute/register/action' // Register Microsoft.Compute in the scanning subscription, where the scanner creates its VMs, disks and snapshots
+    'Microsoft.Network/register/action' // Register Microsoft.Network, needed for the scanner's private endpoints to resources in the scanned subscription
   ]
   dspmStorageAccountActions: [
     // ============ Storage Accounts ============
@@ -70,10 +75,12 @@ var accessRolePermissions = {
   dspmAzureSqlActions: [
     // ============ Azure SQL ============
     'Microsoft.Sql/servers/databases/write' // Copy a source database into the host scanning resource group
+    'Microsoft.Sql/register/action' // ARM registers Microsoft.Sql when a scan's deployment stack creates the first database copy in the subscription
   ]
   dspmPostgreSQLFlexibleActions: [
     // ============ PostgreSQL flexible server ============
     'Microsoft.DBforPostgreSQL/flexibleServers/write' // Authorizes the source server for a point-in-time restore and creates the restored server in the host scanning resource group
+    'Microsoft.DBforPostgreSQL/register/action' // ARM registers Microsoft.DBforPostgreSQL when a scan's deployment stack creates the first restored server in the subscription
   ]
   virtualMachinesScanningActions: [
     // ============ Virtual Machines ============

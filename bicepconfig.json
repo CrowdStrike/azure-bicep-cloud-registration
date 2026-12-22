@@ -1,5 +1,5 @@
 {
-  "experimentalFeaturesEnabled": {
-      "extensibility": false
+  "bicep": {
+    "version": ">=0.33.13"
   }
 }

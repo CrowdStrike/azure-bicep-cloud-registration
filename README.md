@@ -35,6 +35,7 @@ The Bicep templates perform the following actions:
 - If the `enableRealTimeVisibility` parameter is set to true, the templates also:
    - Deploy an Azure Event Hubs namespace, two event hubs, and additional infrastructure to the subscription that has been designated as the default subscription, which is done via the `csInfraSubscriptionId` parameter. CrowdStrike uses this infrastructure to stream Entra ID sign-in and audit logs, as well as Azure activity logs, to Falcon Cloud Security.
    - Create a Microsoft Entra ID diagnostic setting that forwards sign-in and audit logs to the newly-created event hub.
+   - When an existing event hub is used (`logIngestionSettings.*.existingEventhub.use` set to `true`), assign the built-in `Reader` and `Azure Event Hubs Data Receiver` roles to the app registration, scoped to that event hub only.
    - Individual subscription deployments only:
       - Create an Azure activity log diagnostic setting in the subscription being registered with Falcon Cloud Security that forwards activity logs to the newly-created event hub.
    - If registering a management group:

@@ -96,7 +96,9 @@ var resourceProviderNamespaces = union(
   shouldDeployResources ? ['Microsoft.Compute'] : [],
   shouldDeployResources && inputEnableDspm && (inputDspmAccessScopes.?azureSql ?? true) ? ['Microsoft.Sql'] : [],
   // Bicep's namespace list spells it Microsoft.DBForPostgreSql; ARM matches namespaces case-insensitively
-  shouldDeployResources && inputEnableDspm && (inputDspmAccessScopes.?postgresqlFlexible ?? true) ? ['Microsoft.DBForPostgreSql'] : [],
+  shouldDeployResources && inputEnableDspm && (inputDspmAccessScopes.?postgresqlFlexible ?? true)
+    ? ['Microsoft.DBForPostgreSql']
+    : [],
   inputEnableDspm ? ['Microsoft.Network'] : []
 )
 

@@ -70,10 +70,12 @@ var accessRolePermissions = {
   dspmAzureSqlActions: [
     // ============ Azure SQL ============
     'Microsoft.Sql/servers/databases/write' // Copy a source database into the host scanning resource group
+    'Microsoft.Sql/register/action' // ARM registers Microsoft.Sql when a scan's deployment stack creates the first database copy in the subscription
   ]
   dspmPostgreSQLFlexibleActions: [
     // ============ PostgreSQL flexible server ============
     'Microsoft.DBforPostgreSQL/flexibleServers/write' // Authorizes the source server for a point-in-time restore and creates the restored server in the host scanning resource group
+    'Microsoft.DBforPostgreSQL/register/action' // ARM registers Microsoft.DBforPostgreSQL when a scan's deployment stack creates the first restored server in the subscription
   ]
   virtualMachinesScanningActions: [
     // ============ Virtual Machines ============

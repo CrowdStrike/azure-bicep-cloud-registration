@@ -21,7 +21,6 @@ jobs:
         run: |
           curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
           az bicep upgrade
-          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Build (Validation)
         run: |
@@ -50,7 +49,6 @@ jobs:
         run: |
           curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
           az bicep upgrade
-          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Lint
         run: |
@@ -78,7 +76,6 @@ jobs:
         run: |
           curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
           az bicep upgrade
-          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Bicep Format Check
         run: |
@@ -118,7 +115,6 @@ jobs:
         run: |
           curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
           az bicep upgrade
-          echo "$HOME/.azure/bin" >> "$GITHUB_PATH"
 
       - name: Check ARM template limits (4 MB deployment size, 800 resources)
         run: python3 -m unittest discover -s tools -v

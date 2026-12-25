@@ -66,6 +66,7 @@ var accessRolePermissions = {
     // ============ Storage Accounts ============
     'Microsoft.Storage/storageAccounts/read' // Check location and public access
     'Microsoft.Storage/storageAccounts/PrivateEndpointConnectionsApproval/action' // Approve private link connections
+    'Microsoft.Storage/storageAccounts/privateEndpointConnections/write' // Reject our private link connection when a resource lock blocks deleting it
   ]
   dspmAzureSqlActions: [
     // ============ Azure SQL ============

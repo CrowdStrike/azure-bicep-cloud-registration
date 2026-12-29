@@ -105,6 +105,9 @@ param enableDspm bool = false
 @description('Controls whether to enable vulnerability scanning.')
 param enableVulnerabilityScanning bool = false
 
+@description('Controls whether to assign the Cognitive Services Data Reader role.')
+param enableCognitiveServicesDataReader bool = true
+
 @description('DSPM resource types to apply permissions for. Takes effect only when enableDspm is true. Omitted resource types default to true.')
 param dspmAccessScopes DspmAccessScopesInput = {}
 
@@ -269,6 +272,7 @@ module assetInventory 'modules/cs-asset-inventory-mg.bicep' = {
     resourceNameSuffix: validatedResourceNameSuffix
     env: env
     batchSize: subscriptionBatchSize
+    enableCognitiveServicesDataReader: enableCognitiveServicesDataReader
   }
 }
 

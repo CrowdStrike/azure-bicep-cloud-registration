@@ -1,7 +1,7 @@
 targetScope = 'subscription'
 
 /*
-  This Bicep template assigns the Reader role and a custom role to the CrowdStrike service principal at the subscription scope.
+  This Bicep template assigns the Reader role, the Cognitive Services Data Reader role (unless enableDataReader is false) and a custom role to the CrowdStrike service principal at the subscription scope.
   Copyright (c) 2025 CrowdStrike, Inc.
 */
 
@@ -14,9 +14,14 @@ param azurePrincipalId string
 @description('Environment label (e.g., prod, stag, dev) used for resource naming and tagging. Helps distinguish between different deployment environments.')
 param env string
 
-var defaultRoleIds = [
-  'acdd72a7-3385-48ef-bd42-f606fba81ae7' // Reader
-]
+param enableDataReader bool
+
+var defaultRoleIds = concat(
+  [
+    'acdd72a7-3385-48ef-bd42-f606fba81ae7' // Reader
+  ],
+  enableDataReader ? ['b59867f0-fa02-499b-be73-45a86b5b3e1c'] : [] // Cognitive Services Data Reader
+)
 
 var defaultRoleDefinitionIds = [
   for roleId in defaultRoleIds: resourceId('Microsoft.Authorization/roleDefinitions', roleId)

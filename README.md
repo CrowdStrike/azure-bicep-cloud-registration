@@ -67,7 +67,7 @@ The Bicep templates perform the following actions:
    - [US-2](https://falcon.us-2.crowdstrike.com/api-clients-and-keys/)
    - [EU-1](https://falcon.eu-1.crowdstrike.com/api-clients-and-keys/clients)
 
-3. Install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/) on your local computer or use `Azure Cloud Shell` in the Azure portal. If it is already installed, update it and its Bicep CLI with `az upgrade && az bicep upgrade`.
+3. Install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/) on your local computer or use `Azure Cloud Shell` in the Azure portal.
 
 4. If you're registering a management group and `enableRealTimeVisibility` is set to `true`, ensure the `Microsoft.Management` resource provider is registered in the `csInfraSubscriptionId` subscription. This allows the template to discover active subscriptions under the specified management groups. You can register it using either of these methods:
 

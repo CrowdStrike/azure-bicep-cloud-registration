@@ -29,6 +29,9 @@ param env string
 @minValue(1)
 param batchSize int
 
+@description('Controls whether to assign the Cognitive Services Data Reader role.')
+param enableCognitiveServicesDataReader bool
+
 var environment = length(env) > 0 ? '-${env}' : env
 var shouldDeployForSubs = !contains(managementGroupIds, tenant().tenantId)
 var assetInventoryBatchSize = min(batchSize, maxAssetInventoryBatchSize)
@@ -44,6 +47,7 @@ module deploymentForSubs 'asset-inventory/assetInventorySubBatch.bicep' = [
       resourceNamePrefix: resourceNamePrefix
       resourceNameSuffix: resourceNameSuffix
       env: env
+      enableDataReader: enableCognitiveServicesDataReader
       batchNumber: i
     }
   }
@@ -59,6 +63,7 @@ module deploymentForMGs 'asset-inventory/assetInventoryForMgmtGroup.bicep' = [
       resourceNamePrefix: resourceNamePrefix
       resourceNameSuffix: resourceNameSuffix
       env: env
+      enableDataReader: enableCognitiveServicesDataReader
     }
   }
 ]

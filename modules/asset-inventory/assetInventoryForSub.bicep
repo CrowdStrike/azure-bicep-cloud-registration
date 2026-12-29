@@ -17,6 +17,8 @@ param azurePrincipalId string
 @description('Environment label (e.g., prod, stag, dev) used for resource naming and tagging. Helps distinguish between different deployment environments.')
 param env string
 
+param enableDataReader bool
+
 var environment = length(env) > 0 ? '-${env}' : env
 
 module customRole 'customRoleForSub.bicep' = {
@@ -34,6 +36,7 @@ module roleAssignmentToOtherSub 'roleAssignmentToSub.bicep' = {
     azurePrincipalId: azurePrincipalId
     customRoleDefinitionId: customRole.outputs.id
     env: env
+    enableDataReader: enableDataReader
   }
 }
 

@@ -30,6 +30,9 @@ param env string
 @description('Batch number for unique naming')
 param batchNumber int
 
+@description('Controls whether to assign the Cognitive Services Data Reader role.')
+param enableDataReader bool
+
 /* Variables */
 var environment = length(env) > 0 ? '-${env}' : env
 
@@ -43,6 +46,7 @@ module deploymentForSubs 'assetInventoryForSub.bicep' = [
       resourceNamePrefix: resourceNamePrefix
       resourceNameSuffix: resourceNameSuffix
       env: env
+      enableDataReader: enableDataReader
     }
   }
 ]

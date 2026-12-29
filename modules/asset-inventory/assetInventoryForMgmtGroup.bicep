@@ -17,6 +17,8 @@ param azurePrincipalId string
 @description('Environment label (e.g., prod, stag, dev) used for resource naming and tagging. Helps distinguish between different deployment environments.')
 param env string
 
+param enableDataReader bool
+
 var environment = length(env) > 0 ? '-${env}' : env
 
 /* Define required permissions at Azure Management Group scope */
@@ -35,6 +37,7 @@ module roleAssignment 'roleAssignmentToMgmtGroup.bicep' = {
     azurePrincipalId: azurePrincipalId
     customRoleDefinitionId: customRole.outputs.id
     env: env
+    enableDataReader: enableDataReader
   }
 }
 
